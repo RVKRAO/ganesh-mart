@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart & Checkout – Ganesh Mart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .steps{display:flex;gap:0;justify-content:center;margin:2rem 0}
+    .step{display:flex;align-items:center;gap:8px;font-size:0.9rem;font-weight:500;color:var(--gray)}
+    .step.active{color:var(--saffron)}
+    .step-num{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700}
+    .step.active .step-num{background:var(--saffron);border-color:var(--saffron);color:#fff}
+    .step.done .step-num{background:var(--saffron-light);border-color:var(--saffron-light);color:#fff}
+    .step-line{width:60px;height:2px;background:var(--gray-light);margin:0 8px}
+    .step-line.done{background:var(--saffron-light)}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand"><span class="leaf">🕉</span> Ganesh Mart</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Shop</a></li>
+    <li><a href="cart.html" class="active">Cart</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-cart" onclick="window.location.href='cart.html'">🛒 Cart <span class="cart-count">0</span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>🛒 Your Cart</h1>
+  <p>Review your items and complete your order</p>
+</div>
+
+<div class="steps" id="stepsBar">
+  <div class="step active" id="step1"><span class="step-num">1</span> Cart</div>
+  <div class="step-line" id="line12"></div>
+  <div class="step" id="step2"><span class="step-num">2</span> Delivery</div>
+  <div class="step-line" id="line23"></div>
+  <div class="step" id="step3"><span class="step-num">3</span> Payment</div>
+  <div class="step-line" id="line34"></div>
+  <div class="step" id="step4"><span class="step-num">4</span> Confirm</div>
+</div>
+
+<!-- CART VIEW -->
+<div id="viewCart">
+<div class="cart-page">
+  <div>
+    <div id="emptyCartMsg" style="display:none;text-align:center;padding:4rem;color:var(--gray)">
+      <div style="font-size:4rem;margin-bottom:1rem">🛒</div>
+      <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:0.5rem">Your cart is empty</h3>
+      <p>Add some authentic Indian groceries!</p>
+      <a href="products.html" class="btn-primary" style="margin-top:1.5rem;display:inline-block">Browse Products</a>
+    </div>
+    <div id="cartTableWrap">
+      <div class="cart-table">
+        <div class="cart-table-header"><span>Product</span><span>Price</span><span>Qty</span><span>Total</span></div>
+        <div id="cartTableRows"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <a href="products.html" style="color:var(--saffron);font-weight:600;text-decoration:none;font-size:0.9rem">← Continue Shopping</a>
+        <button onclick="cart=[];saveCart();renderCartPage();" style="background:none;border:none;color:var(--gray);cursor:pointer;font-size:0.9rem">🗑 Clear Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="order-summary">
+    <h3>Order Summary</h3>
+    <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">₹0.00</span></div>
+    <div class="summary-row"><span>Delivery fee</span><span id="summaryDelivery">₹5.99</span></div>
+    <div class="summary-row" id="discountRow" style="display:none;color:var(--green)"><span>Discount</span><span id="discountAmount">-₹0.00</span></div>
+    <div class="coupon-input">
+      <input type="text" id="couponInput" placeholder="Promo code">
+      <button class="btn-apply" onclick="applyCoupon()">Apply</button>
+    </div>
+    <div class="summary-total"><span>Total</span><span id="summaryTotal">₹0.00</span></div>
+    <button class="btn-checkout" style="margin-top:1.2rem" onclick="goToDelivery()">Continue to Delivery →</button>
+    <div style="text-align:center;margin-top:1rem;font-size:0.8rem;color:var(--gray)">🔒 Secure SSL checkout</div>
+  </div>
+</div>
+</div>
+
+<!-- DELIVERY VIEW -->
+<div id="viewDelivery" style="display:none;max-width:700px;margin:0 auto;padding:2rem">
+  <h2 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:1.5rem">Delivery Details</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="form-group"><label>First Name</label><input type="text" placeholder="Ramesh"></div>
+    <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+    <div class="form-group" style="grid-column:1/-1"><label>Email</label><input type="email" placeholder="ramesh@example.com"></div>
+    <div class="form-group" style="grid-column:1/-1"><label>Phone</label><input type="tel" placeholder="+44 7700 900123"></div>
+    <div class="form-group" style="grid-column:1/-1"><label>Address</label><input type="text" placeholder="12 Brick Lane"></div>
+    <div class="form-group"><label>City</label><input type="text" placeholder="London"></div>
+    <div class="form-group"><label>Postcode</label><input type="text" placeholder="E1 6RF"></div>
+    <div class="form-group" style="grid-column:1/-1">
+      <label>Delivery Option</label>
+      <select>
+        <option>Standard (2–4 hours) – ₹5.99</option>
+        <option>Express (1 hour) – ₹9.99</option>
+        <option>Next Morning – ₹2.99</option>
+        <option>Store Pickup – Free</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;gap:1rem;margin-top:1.5rem">
+    <button onclick="showView('viewCart',1)" style="background:var(--gray-light);border:none;border-radius:50px;padding:0.85rem 1.5rem;font-family:var(--font-body);font-weight:600;cursor:pointer">← Back</button>
+    <button onclick="goToPayment()" class="btn-primary" style="flex:1">Continue to Payment →</button>
+  </div>
+</div>
+
+<!-- PAYMENT VIEW -->
+<div id="viewPayment" style="display:none;max-width:700px;margin:0 auto;padding:2rem">
+  <h2 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:1.5rem">Payment</h2>
+  <div style="background:var(--green-pale);border-radius:var(--radius);padding:1rem 1.5rem;margin-bottom:1.5rem;font-size:0.9rem;color:var(--green);font-weight:500">
+    🔒 This is a <strong>demo checkout</strong> — no real payment will be processed.
+  </div>
+  <div class="form-group"><label>Name on Card</label><input type="text" value="Demo User"></div>
+  <div class="form-group"><label>Card Number</label><input type="text" value="4242 4242 4242 4242"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="form-group"><label>Expiry</label><input type="text" value="12/27"></div>
+    <div class="form-group"><label>CVC</label><input type="text" value="123"></div>
+  </div>
+  <div style="display:flex;gap:1rem;margin-top:1.5rem">
+    <button onclick="showView('viewDelivery',2)" style="background:var(--gray-light);border:none;border-radius:50px;padding:0.85rem 1.5rem;font-family:var(--font-body);font-weight:600;cursor:pointer">← Back</button>
+    <button onclick="placeOrder()" class="btn-primary" style="flex:1">Place Order 🎉</button>
+  </div>
+</div>
+
+<!-- CONFIRM VIEW -->
+<div id="viewConfirm" style="display:none;text-align:center;padding:4rem 2rem">
+  <div style="font-size:4rem;margin-bottom:1rem">🙏</div>
+  <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--saffron);margin-bottom:0.8rem">Order Placed!</h2>
+  <p style="color:var(--gray);font-size:1rem;margin-bottom:0.5rem">Dhanyavaad! Your order has been confirmed. Reference number:</p>
+  <div style="font-family:var(--font-display);font-size:1.8rem;color:var(--dark);margin:1rem 0" id="orderNum"></div>
+  <p style="color:var(--gray);font-size:0.9rem;margin-bottom:2rem">A confirmation will be sent to your email. Estimated delivery: <strong>1–2 hours</strong></p>
+  <a href="index.html" class="btn-primary">Back to Home</a>
+</div>
+
+<footer style="background:var(--dark);color:rgba(255,255,255,0.5);text-align:center;padding:1.5rem;font-size:0.85rem;margin-top:3rem">
+  © 2025 Ganesh Mart
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  let discount = 0;
+  const COUPONS = { 'SPICE15': 0.15, 'INDIA10': 0.10, 'GANESH5': 0.05 };
+
+  function renderCartPage() {
+    const rows = document.getElementById('cartTableRows');
+    const empty = document.getElementById('emptyCartMsg');
+    const tableWrap = document.getElementById('cartTableWrap');
+    if (cart.length === 0) { empty.style.display='block'; tableWrap.style.display='none'; }
+    else {
+      empty.style.display='none'; tableWrap.style.display='block';
+      rows.innerHTML = cart.map(item => `
+        <div class="cart-table-row">
+          <div class="cart-product">
+            <div class="cart-product-img">${item.emoji}</div>
+            <div><div style="font-weight:600;font-size:0.95rem">${item.name}</div><div style="font-size:0.82rem;color:var(--gray)">${item.weight}</div></div>
+          </div>
+          <div style="font-weight:500">₹${item.price.toFixed(2)}</div>
+          <div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateQty(${item.id},-1);renderCartPage()">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id},1);renderCartPage()">+</button>
+            </div>
+          </div>
+          <div style="font-weight:700;color:var(--saffron)">₹${(item.price*item.qty).toFixed(2)}</div>
+        </div>`).join('');
+    }
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const sub = getCartTotal();
+    const delivery = cart.length === 0 ? 0 : sub >= 50 ? 0 : 5.99;
+    const disc = sub * discount;
+    document.getElementById('summarySubtotal').textContent = '₹' + sub.toFixed(2);
+    document.getElementById('summaryDelivery').textContent = delivery === 0 ? 'Free' : '₹' + delivery.toFixed(2);
+    document.getElementById('summaryTotal').textContent = '₹' + Math.max(0, sub - disc + delivery).toFixed(2);
+    if (disc > 0) { document.getElementById('discountRow').style.display='flex'; document.getElementById('discountAmount').textContent='-₹'+disc.toFixed(2); }
+  }
+
+  function applyCoupon() {
+    const code = document.getElementById('couponInput').value.toUpperCase().trim();
+    if (COUPONS[code]) { discount = COUPONS[code]; showToast('✅ Coupon applied: '+Math.round(discount*100)+'% off!'); updateSummary(); }
+    else showToast('❌ Invalid coupon code');
+  }
+
+  function setStep(n) {
+    for (let i=1;i<=4;i++) { const s=document.getElementById('step'+i); s.className='step'+(i<n?' done':i===n?' active':''); }
+    for (let i=1;i<=3;i++) { const l=document.getElementById('line'+i+(i+1)); if(l) l.className='step-line'+(i<n?' done':''); }
+  }
+
+  function showView(viewId, stepN) {
+    ['viewCart','viewDelivery','viewPayment','viewConfirm'].forEach(id => { document.getElementById(id).style.display = id===viewId?'block':'none'; });
+    setStep(stepN);
+  }
+
+  function goToDelivery() { if(cart.length===0){showToast('Your cart is empty!');return;} showView('viewDelivery',2); }
+  function goToPayment() { showView('viewPayment',3); }
+  function placeOrder() {
+    cart=[]; saveCart();
+    document.getElementById('orderNum').textContent = '#GM-' + Math.random().toString(36).substring(2,8).toUpperCase();
+    showView('viewConfirm',4);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  renderCartPage();
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganesh Mart – Your Indian Grocery Store</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand"><span class="leaf">🕉</span> Ganesh Mart</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="products.html">Shop</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-search" onclick="openSearch()">🔍 Search <kbd style="font-size:0.75rem;opacity:0.6">⌘K</kbd></button>
+    <button class="btn-cart" onclick="openCart()">🛒 Cart <span class="cart-count">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🇮🇳 Authentic Indian Groceries</span>
+    <h1>Taste of <span>India</span>,<br>Delivered Fresh</h1>
+    <p>From fragrant Basmati rice to hand-picked spices — all your favourite Indian grocery essentials, sourced fresh and delivered fast.</p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn-primary">Shop Now →</a>
+      <a href="#categories" class="btn-outline-white">Browse Categories</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="hero-card"><span class="emoji">🌶</span><span class="name">Garam Masala</span><span class="price">₹3.29</span></div>
+    <div class="hero-card"><span class="emoji">🍚</span><span class="name">Basmati Rice</span><span class="price">₹8.99</span></div>
+    <div class="hero-card"><span class="emoji">🧀</span><span class="name">Fresh Paneer</span><span class="price">₹5.99</span></div>
+    <div class="hero-card"><span class="emoji">🫙</span><span class="name">Pure Ghee</span><span class="price">₹9.99</span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-bar">
+  <div class="features-inner">
+    <div class="feature"><span class="feature-icon">🚚</span><div><div class="feature-title">Free delivery over ₹50</div><div class="feature-sub">Same-day delivery available</div></div></div>
+    <div class="feature"><span class="feature-icon">🇮🇳</span><div><div class="feature-title">100% Authentic Indian</div><div class="feature-sub">Sourced from trusted suppliers</div></div></div>
+    <div class="feature"><span class="feature-icon">🌿</span><div><div class="feature-title">Organic Options</div><div class="feature-sub">Certified fresh & natural</div></div></div>
+    <div class="feature"><span class="feature-icon">🔒</span><div><div class="feature-title">Secure Checkout</div><div class="feature-sub">SSL encrypted payments</div></div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div id="categories">
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Shop by <span>Category</span></div>
+      <div class="section-sub">Everything you need for your Indian kitchen</div>
+    </div>
+    <a href="products.html" class="view-all">View all →</a>
+  </div>
+  <div class="categories-grid" id="categoriesGrid"></div>
+</div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section" style="padding-top:0">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Today's <span>Fresh Picks</span></div>
+      <div class="section-sub">Popular items our customers love</div>
+    </div>
+    <a href="products.html" class="view-all">See all products →</a>
+  </div>
+  <div class="products-grid" id="featuredProducts"></div>
+</div>
+
+<!-- PROMO BANNERS -->
+<div class="promo-section">
+  <div class="promo-inner">
+    <div class="promo-card saffron">
+      <div>
+        <h3>Spice Week 🌶</h3>
+        <p>15% off all spices and masalas this week only. Use code SPICE15 at checkout.</p>
+        <a href="products.html?cat=spices" class="btn-white">Shop Spices</a>
+      </div>
+      <span class="big-emoji">🌶</span>
+    </div>
+    <div class="promo-card green">
+      <div>
+        <h3>Fresh Dal & Rice 🍚</h3>
+        <p>Stock up your pantry with premium Basmati rice and fresh dal at unbeatable prices.</p>
+        <a href="products.html?cat=rice-grains" class="btn-white">Shop Staples</a>
+      </div>
+      <span class="big-emoji">🫘</span>
+    </div>
+  </div>
+</div>
+
+<!-- ON SALE -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">🔖 On <span>Sale</span> Today</div>
+      <div class="section-sub">Limited time deals — grab them fast</div>
+    </div>
+  </div>
+  <div class="products-grid" id="saleProducts"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">🕉 Ganesh Mart</div>
+        <div class="footer-desc">Your one-stop Indian grocery store. Authentic flavours, fresh produce, and pantry essentials delivered to your door.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html?cat=spices">Spices</a></li>
+          <li><a href="products.html?cat=rice-grains">Rice & Grains</a></li>
+          <li><a href="products.html?cat=dal-lentils">Dal & Lentils</a></li>
+          <li><a href="products.html?cat=dairy">Dairy & Paneer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Delivery Info</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Suppliers</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Ganesh Mart. Built with GitLab Pages.</span>
+      <span class="footer-copy">Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h2>🛒 Your Cart</h2><button class="btn-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cartTotal">₹0.00</span></div>
+    <button class="btn-checkout" onclick="window.location.href='cart.html'">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-overlay" id="searchOverlay" onclick="if(event.target===this)closeSearch()">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search dal, spices, rice..." oninput="handleSearch(this.value)">
+      <button onclick="closeSearch()" style="background:none;border:none;cursor:pointer;color:var(--gray);font-size:1.2rem">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  const catGrid = document.getElementById('categoriesGrid');
+  CATEGORIES.forEach(cat => {
+    catGrid.innerHTML += `<a href="products.html?cat=${cat.id}" class="category-card"><span class="icon">${cat.icon}</span><span class="name">${cat.name}</span></a>`;
+  });
+
+  const featuredEl = document.getElementById('featuredProducts');
+  [1,7,15,27,9,32,35,38].forEach(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (p) featuredEl.innerHTML += productCardHTML(p);
+  });
+
+  const saleEl = document.getElementById('saleProducts');
+  PRODUCTS.filter(p => p.badge === 'sale' || p.oldPrice).forEach(p => { saleEl.innerHTML += productCardHTML(p); });
+</script>
+</body>
+</html>

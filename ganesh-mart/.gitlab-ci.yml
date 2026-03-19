@@ -1,0 +1,11 @@
+pages:
+  stage: deploy
+  script:
+    - echo "Deploying grocery store to GitLab Pages..."
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+
+image: alpine:latest
